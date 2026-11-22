@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using TUI_Lib.ConsoleGraphics.Buffering;
 using TUI_Lib.ConsoleGraphics.Rendering;
 using TUI_Lib.Elements;
@@ -7,10 +8,11 @@ namespace TUI_Lib;
 
 public class ElementManager
 {
-    private List<int> _removeList = new();
-    private List<Element> _addList = new();
+    private ConcurrentQueue<Element> _removeList = new();
+    private ConcurrentQueue<Element> _addList = new();
     
     private readonly List<Element> _elements = new();
+    private readonly HashSet<int> _elementsIds = new();
     
     private int _maxSelectableId = -1;
     private int _minSelectableId = -1;
@@ -22,9 +24,10 @@ public class ElementManager
         if (_removeList.Count > 0)
         {
             bool needToRecalculate = false;
-            foreach (var element in _removeList)
+            
+            while (_removeList.TryDequeue(out var element))
             {
-                Element? elementToRemove = _elements.Find(e => e.Id == element);
+                Element? elementToRemove = _elements.Find(e => e.Id == element.Id);
 
                 if (elementToRemove == null)
                 {
@@ -32,6 +35,7 @@ public class ElementManager
                 }
                 
                 int indexToRemove = _elements.IndexOf(elementToRemove);
+                _elementsIds.Remove(elementToRemove.Id);
                     
                 elementToRemove.Invalidate();
                 _elements.Remove(elementToRemove);
@@ -51,6 +55,7 @@ public class ElementManager
                     needToRecalculate = true;
                 }
             }
+            
             if (needToRecalculate)
             {
                 RecalculateIndexes();
@@ -67,8 +72,6 @@ public class ElementManager
                 }
             }
         }
-
-        _removeList.Clear();
     }
 
     public void ProcessAddList()
@@ -76,10 +79,10 @@ public class ElementManager
         if (_addList.Count > 0)
         {
             bool needToRecalculate = false;
-            
-            foreach (var element in _addList)
+
+            while (_addList.TryDequeue(out var element))
             {
-                if(_elements.Contains(element) || _elements.Any(e => e.Id == element.Id)) continue;
+                if(!_elementsIds.Add(element.Id)) continue;
                 
                 _elements.Add(element);
                 element.Invalidate();
@@ -106,8 +109,6 @@ public class ElementManager
                 }
             }
         }
-
-        _addList.Clear();
     }
     
     public int SearchNearestSelectableElement(int pos)
@@ -224,7 +225,7 @@ public class ElementManager
         {
             element.Parent = parent;
         }
-        _addList.Add(element);
+        _addList.Enqueue(element);
     }
 
     public void UpdateElements()
@@ -237,7 +238,7 @@ public class ElementManager
     
     public void RemoveElement(Element element)
     {
-        _removeList.Add(element.Id);
+        _removeList.Enqueue(element);
     }
     
     public bool HandleKey(ConsoleKeyInfo key)
