@@ -6,6 +6,6 @@ public static class IdGenerator
     
     public static int GetNewId()
     {
-        return ++_id;
+        return Interlocked.Increment(ref _id);
     }
 }
