@@ -11,8 +11,10 @@ public class TextBlockRenderer : IElementRenderer
         TextBlock textBlock = (TextBlock)element;
         
         canvas.DrawBorder(textBlock.Position.X, textBlock.Position.Y, textBlock.Size.X, textBlock.Size.Y, textBlock.Border, textBlock.Style);
+
+        int linesCount = textBlock.GetLinesCount();
         
-        int textOffset = (textBlock.Size.Y - textBlock.GetLinesCount() < 0 ? 1 : textBlock.Size.Y - textBlock.GetLinesCount())
+        int textOffset = (textBlock.Size.Y - linesCount < 0 ? 1 : textBlock.Size.Y - linesCount)
                          +(textBlock.Border is { FullSize: true }?0:1);
         
         canvas.WriteStringWrapped(textBlock.Position.X+1, textBlock.Position.Y+textOffset-1, textBlock.Text, textBlock.MaxLength, textBlock.Style);
