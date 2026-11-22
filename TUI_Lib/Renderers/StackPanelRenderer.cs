@@ -16,14 +16,13 @@ public class StackPanelRenderer : IElementRenderer
             int offsetY = stackPanel.Position.Y;
             foreach (var childElement in stackPanel.Elements)
             {
-                Element renderedChildElement = childElement;
-                Vec2I position = new(offsetX, offsetY);
-                renderedChildElement.Position = position;
-                
                 if(offsetX>canvas.Width){break;}
+                Vec2I position = new(offsetX, offsetY);
+                
+                childElement.Position = position;
                 
                 offsetX += childElement.Size.X + 2;
-                Painter.Paint(renderedChildElement, canvas);
+                Painter.Paint(childElement, canvas);
             }
         }
         else
@@ -32,14 +31,14 @@ public class StackPanelRenderer : IElementRenderer
             int offsetY = stackPanel.Position.Y;
             foreach (var childElement in stackPanel.Elements)
             {
-                Element renderedChildElement = childElement;
-                Vec2I position = new(offsetX, offsetY);
-                renderedChildElement.Position = position;
-                
                 if(offsetY>canvas.Height){break;}
                 
+                Vec2I position = new(offsetX, offsetY);
+                
+                childElement.Position = position;
+                
                 offsetY += childElement.Size.Y;
-                Painter.Paint(renderedChildElement, canvas);
+                Painter.Paint(childElement, canvas);
             }
         }
     }
