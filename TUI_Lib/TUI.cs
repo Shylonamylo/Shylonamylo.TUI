@@ -130,9 +130,9 @@ public class TUI
             SetupConsole();
         }
         
-        Console.CancelKeyPress += OnCancel;
-        
         Console.Write("\x1b[?1049h\x1b[?25l\x1b[2J\x1b[H");
+        Console.CancelKeyPress += OnCancel;
+        Console.OutputEncoding = System.Text.Encoding.UTF8;
     }
 
     private void OnCancel(object? sender, ConsoleCancelEventArgs e)
