@@ -63,13 +63,18 @@ public class TextBox : TextBlock
                 handled = true;
                 break;
             
-            case ConsoleKey.Enter:
+            case ConsoleKey.Delete:
+                
+                if (_cursorPos < Text.Length)
+                {
+                    RemoveChar(_cursorPos+1);
+                }
+                
                 handled = true;
                 break;
 
             default:
-                InsertChar(key.KeyChar);
-                handled = true;
+                if (!char.IsControl(key.KeyChar)) { InsertChar(key.KeyChar); handled = true; }
                 break;
         }
 
@@ -109,7 +114,7 @@ public class TextBox : TextBlock
             {
                 _cursorPos = Text.Length;
             }
-            else
+            else if(position == _cursorPos)
             {
                 _cursorPos--;
             }
