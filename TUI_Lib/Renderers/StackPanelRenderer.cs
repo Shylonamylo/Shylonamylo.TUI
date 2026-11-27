@@ -10,6 +10,7 @@ public class StackPanelRenderer : IElementRenderer
     public void Render(Element element, IDrawableCanvas canvas)
     {
         StackPanel stackPanel = (StackPanel)element;
+
         if (stackPanel.Horizontal)
         {
             int offsetX = stackPanel.Position.X;
@@ -21,7 +22,7 @@ public class StackPanelRenderer : IElementRenderer
                 
                 childElement.Position = position;
                 
-                offsetX += childElement.Size.X + 2;
+                offsetX += childElement.Size.X+1;
                 Painter.Paint(childElement, canvas);
             }
         }
