@@ -67,9 +67,9 @@ public class Renderer
         _stringBuilder.Clear();
     }
 
-    private void Flush(int x, int y, StringBuilder text, Style style)
+    private void Flush(int x, int y, StringBuilder stringBuilder, Style style)
     {
-        if(text.Length == 0) return;
+        if(stringBuilder.Length == 0) return;
 
         try 
         {
@@ -77,7 +77,7 @@ public class Renderer
             _optimizedConsole.BackgroundColor = style.BackgroundColor;
         
             _optimizedConsole.SetCursorPosition(x, y);
-            _optimizedConsole.Write(text.ToString());
+            _optimizedConsole.Write(stringBuilder);
         }
         catch
         {

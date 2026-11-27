@@ -9,6 +9,8 @@ public class OptimizedConsole
 
     private int _nextX = -1;
     private int _nextY = -1;
+    
+    private int _windowWidth = Console.WindowWidth;
 
     private Color _lastFg = Color.Empty;
     private Color _lastBg = Color.Empty;
@@ -49,7 +51,17 @@ public class OptimizedConsole
         _stringBuilder.Append(text);
         
         _nextX += text.Length;
-        if (_nextX >= Console.WindowWidth) { _nextX = -1; _nextY = -1; }
+        if (_nextX >= _windowWidth) { _nextX = -1; _nextY = -1; }
+    }
+    
+    public void Write(StringBuilder text)
+    {
+        AppendColor();
+
+        _stringBuilder.Append(text);
+
+        _nextX += text.Length;
+        if (_nextX >= _windowWidth) { _nextX = -1; _nextY = -1; }
     }
 
     private void AppendColor()
@@ -75,13 +87,15 @@ public class OptimizedConsole
     
     public void Flush()
     {
-        Console.Write("\x1b[?25l");
+        if (_stringBuilder.Length <= 8) return;
         
-        if (_stringBuilder.Length == 0) return;
+        _stringBuilder.Append("\x1b[?2026l");
         
-        Console.Write($"\x1b[?2026h{_stringBuilder}\x1b[?2026l");
+        foreach (var chunk in _stringBuilder.GetChunks()) 
+            Console.Out.Write(chunk.Span);
         
         _stringBuilder.Clear();
+        _stringBuilder.Append("\x1b[?2026h");
     }
     
     public void Reset()
@@ -91,7 +105,9 @@ public class OptimizedConsole
         _lastBg = Color.Empty;
         _nextX = -1;
         _nextY = -1;
+        _stringBuilder.Append("\x1b[?2026h");
         Console.Write("\x1b[0m\x1b[2J\x1b[H");
+        _windowWidth = Console.WindowWidth;
     }
     
 }
