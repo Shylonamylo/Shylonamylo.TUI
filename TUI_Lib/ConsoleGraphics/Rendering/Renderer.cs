@@ -10,15 +10,15 @@ public class Renderer
     private readonly StringBuilder _stringBuilder = new();
     public void Draw(Canvas canvas)
     {
-        int maxX = Math.Min(canvas.Width, Console.WindowWidth);
-        int maxY = Math.Min(canvas.Height, Console.WindowHeight);
+        int width = canvas.Width;
+        int height = canvas.Height;
 
-        for (int y = 0; y < maxY; y++)
+        for (int y = 0; y < height; y++)
         {
             int startX = -1;
             Style? lastStyle = null;
             
-            for (int x = 0; x < maxX; x++)
+            for (int x = 0; x < width; x++)
             {
                 if (canvas.HasChanged(x, y))
                 {
