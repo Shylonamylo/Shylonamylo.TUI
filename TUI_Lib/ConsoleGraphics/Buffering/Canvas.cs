@@ -25,9 +25,9 @@ public class Canvas: IDrawableCanvas
     {
         var emptyCell = new Cell(c, style);
         
-        for (int x = 0; x < Width; x++)
+        for (int y = 0; y < Height; y++)
         {
-            for (int y = 0; y < Height; y++)
+            for (int x = 0; x < Width; x++)
             {
                 _currentCanvas[x, y] = emptyCell;
             }
