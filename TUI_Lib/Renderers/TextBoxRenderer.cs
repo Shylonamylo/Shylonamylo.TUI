@@ -11,8 +11,6 @@ public class TextBoxRenderer : IElementRenderer
         TextBox textBox = (TextBox)element;
         
         canvas.DrawFilledBox(textBox.Position.X, textBox.Position.Y, textBox.Size.X, textBox.Size.Y, '█', textBox.Style with{ForegroundColor = textBox.Style.BackgroundColor});
-        
-        int linesCount = textBox.GetLinesCount();
 
         int yOffset = textBox.Border is { FullSize: true }?1:0; 
 
