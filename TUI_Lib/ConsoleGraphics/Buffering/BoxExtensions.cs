@@ -1,5 +1,5 @@
 ﻿using TUI_Lib.ConsoleGraphics.Colors;
-using TUI_Lib.Elements;
+using TUI_Lib.ConsoleGraphics.Types;
 using TUI_Lib.Interfaces;
 
 namespace TUI_Lib.ConsoleGraphics.Buffering;
@@ -17,6 +17,14 @@ public static class BoxExtensions
         {
             canvas.SetCell(x, y+i, verticalChar, style);
             canvas.SetCell(x+width-1, y+i, verticalChar, style);
+        }
+    }
+    
+    public static void DrawFilledBox(this IDrawableCanvas canvas, int x, int y, int width, int height, char character, Style style)
+    {
+        for (int i = 0; i < height; i++)
+        {
+            canvas.DrawLine(new Vec2I(x,y+i), new Vec2I(x+width,y+i), character, style);
         }
     }
 }
