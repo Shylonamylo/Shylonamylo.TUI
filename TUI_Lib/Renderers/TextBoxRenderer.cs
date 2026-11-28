@@ -23,7 +23,7 @@ public class TextBoxRenderer : IElementRenderer
         int cursorPos = textBox.GetCursorPos();
 
         canvas.SetCell(textBox.Position.X + 1 + cursorPos % textBox.MaxLength,
-            textBox.Position.Y + 1 + cursorPos / textBox.MaxLength,
+            textBox.Position.Y + yOffset + cursorPos / textBox.MaxLength,
             textBox.GetChar(cursorPos), textBox.Style.GetInverted());
 
     }
