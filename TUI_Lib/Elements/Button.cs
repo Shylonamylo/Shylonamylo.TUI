@@ -1,4 +1,4 @@
-﻿using System.Numerics;
+﻿using System;
 using TUI_Lib.ConsoleGraphics.Types;
 
 namespace TUI_Lib.Elements;

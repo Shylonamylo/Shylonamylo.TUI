@@ -1,4 +1,7 @@
-﻿namespace TUI_Lib.Elements;
+﻿using System;
+using System.Collections.Generic;
+
+namespace TUI_Lib.Elements;
 
 public abstract class Container : Element
 {

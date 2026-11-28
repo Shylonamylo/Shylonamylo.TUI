@@ -1,8 +1,9 @@
+using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
 using TUI_Lib.ConsoleGraphics.Buffering;
 using TUI_Lib.ConsoleGraphics.Rendering;
 using TUI_Lib.Elements;
-using TUI_Lib.Interfaces;
 
 namespace TUI_Lib;
 

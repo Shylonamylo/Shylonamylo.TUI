@@ -1,4 +1,6 @@
-﻿using TUI_Lib.ConsoleGraphics.Types;
+﻿using System;
+using System.Linq;
+using TUI_Lib.ConsoleGraphics.Types;
 
 namespace TUI_Lib.Elements;
 
