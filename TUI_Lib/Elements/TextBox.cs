@@ -1,4 +1,5 @@
-﻿using TUI_Lib.ConsoleGraphics.Types;
+﻿using System;
+using TUI_Lib.ConsoleGraphics.Types;
 
 namespace TUI_Lib.Elements;
 
@@ -22,9 +23,35 @@ public class TextBox : TextBlock
         }
     }
 
+    public override Vec2I Size
+    {
+        get
+        {
+                int cursorWidthOffset = Selected ? 1 : 0;
+                int cursorHeightOffset = (Selected 
+                                          && MaxLength > 0 
+                                          && _cursorPos % MaxLength == 0 
+                                          && Text.Length > 0)
+                    ? 1
+                    : 0;
+
+                int width = MaxLength + cursorWidthOffset;
+                int height = GetLinesCount() + cursorHeightOffset;
+
+                if (Border != null)
+                {
+                    width += 2;
+                    if (Border.FullSize)
+                        height += 2;
+                }
+
+                return new Vec2I(width, height);
+        }
+    }
+
     public override bool Selectable => true;
 
-    private int _cursorPos = 0;
+    private int _cursorPos;
     
     public override bool HandleKey(ConsoleKeyInfo key)
     {

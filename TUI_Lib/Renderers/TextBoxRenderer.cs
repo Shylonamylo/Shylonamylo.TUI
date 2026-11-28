@@ -10,17 +10,15 @@ public class TextBoxRenderer : IElementRenderer
     {
         TextBox textBox = (TextBox)element;
         
-        int linesCount = textBox.Text.Length / textBox.MaxLength + 1;
+        canvas.DrawFilledBox(textBox.Position.X, textBox.Position.Y, textBox.Size.X, textBox.Size.Y, '█', textBox.Style with{ForegroundColor = textBox.Style.BackgroundColor});
         
-        int boxHeight = textBox.Text.Length % textBox.MaxLength == 0 && textBox.Text.Length > 0
-            ? textBox.Size.Y + 1
-            : textBox.Size.Y;
-        
-        int textOffset = boxHeight - linesCount < 0 ? 0 : boxHeight - linesCount;
+        int linesCount = textBox.GetLinesCount();
 
-        canvas.DrawBorder(textBox.Position.X, textBox.Position.Y, textBox.Selected?textBox.Size.X+2:textBox.Size.X+1,  boxHeight, textBox.Border, textBox.Style);
+        int yOffset = textBox.Border is { FullSize: true }?1:0; 
+
+        canvas.DrawBorder(textBox.Position.X, textBox.Position.Y, textBox.Size.X,  textBox.Size.Y, textBox.Border, textBox.Style);
         
-        canvas.WriteStringWrapped(textBox.Position.X+1, textBox.Position.Y+textOffset-1, textBox.Text, textBox.MaxLength, textBox.Style);
+        canvas.WriteStringWrapped(textBox.Position.X+1, textBox.Position.Y+yOffset, textBox.Text, textBox.MaxLength, textBox.Style);
 
         if (!textBox.Selected) return;
         

@@ -1,4 +1,6 @@
-﻿namespace TUI_Lib.Elements;
+﻿using System;
+
+namespace TUI_Lib.Elements;
 
 public class TextElement : Element
 {
@@ -21,7 +23,7 @@ public class TextElement : Element
         set => _maxLength = Math.Clamp(value, 1, int.MaxValue);
     }
 
-    public int GetLinesCount()
+    public virtual int GetLinesCount()
     {
         var result = (Text.Length + MaxLength-1) / MaxLength;
         return result == 0 ? 1 : result;
