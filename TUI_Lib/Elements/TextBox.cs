@@ -27,15 +27,16 @@ public class TextBox : TextBlock
     {
         get
         {
-                int cursorWidthOffset = Selected ? 1 : 0;
                 int cursorHeightOffset = (Selected 
                                           && MaxLength > 0 
+                                          && _cursorPos > 0 
+                                          && Text.Length % MaxLength == 0 
                                           && _cursorPos % MaxLength == 0 
                                           && Text.Length > 0)
                     ? 1
                     : 0;
 
-                int width = MaxLength + cursorWidthOffset;
+                int width = MaxLength;
                 int height = GetLinesCount() + cursorHeightOffset;
 
                 if (Border != null)
