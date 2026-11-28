@@ -89,6 +89,14 @@ public class TextBox : TextBlock
             case ConsoleKey.Enter:
                 handled = true;
                 break;
+            case ConsoleKey.Home:
+                _cursorPos = 0;
+                handled = true;
+                break;
+            case ConsoleKey.End:
+                _cursorPos = Text.Length;
+                handled = true;
+                break;
             
             case ConsoleKey.Backspace:
                 RemoveChar(_cursorPos);
