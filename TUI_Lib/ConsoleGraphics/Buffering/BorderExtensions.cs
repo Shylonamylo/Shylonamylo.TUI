@@ -29,4 +29,8 @@ public static class BorderExtensions
         }
         
     }
+    public static void DrawBorder(this IDrawableCanvas canvas, Element element, Border? border)
+    {
+        canvas.DrawBorder(element.Position.X, element.Position.Y, element.Size.X, element.Size.Y, border, element.Style);
+    }
 }
