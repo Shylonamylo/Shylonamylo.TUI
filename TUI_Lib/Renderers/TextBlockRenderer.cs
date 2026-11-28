@@ -10,6 +10,8 @@ public class TextBlockRenderer : IElementRenderer
     {
         TextBlock textBlock = (TextBlock)element;
         
+        canvas.DrawFilledBox(textBlock.Position.X, textBlock.Position.Y, textBlock.Size.X, textBlock.Size.Y, '█', textBlock.Style with{ForegroundColor = textBlock.Style.BackgroundColor});
+        
         canvas.DrawBorder(textBlock.Position.X, textBlock.Position.Y, textBlock.Size.X, textBlock.Size.Y, textBlock.Border, textBlock.Style);
 
         int linesCount = textBlock.GetLinesCount();
