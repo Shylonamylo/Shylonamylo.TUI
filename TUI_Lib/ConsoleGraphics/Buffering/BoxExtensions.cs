@@ -24,7 +24,7 @@ public static class BoxExtensions
     {
         for (int i = 0; i < height; i++)
         {
-            canvas.DrawLine(new Vec2I(x,y+i), new Vec2I(x+width,y+i), character, style);
+            canvas.DrawLine(new Vec2I(x,y+i), new Vec2I(x+width-1,y+i), character, style);
         }
     }
 }
