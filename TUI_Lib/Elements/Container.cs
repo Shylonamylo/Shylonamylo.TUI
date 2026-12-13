@@ -40,6 +40,11 @@ public abstract class Container : Element
         }
 
         ElementManager.Update();
+
+        if (!Selected)
+        {
+            ElementManager.DeselectCurrent();
+        }
     }
 
     public override void Invalidate()
