@@ -6,14 +6,14 @@ namespace TUI_Lib.Elements;
 
 public abstract class Element
 {
-    public int Id { get; init; } = IdGenerator.GetNewId();
-    public Vec2I Position { get; set; }
+    public virtual int Id { get; init; } = IdGenerator.GetNewId();
+    public virtual Vec2I Position { get; set; }
     public virtual Vec2I Size { get; set; }
     public virtual bool Selectable { get; set; } = false;
     public virtual bool Selected { get; set; }
-    public Style Style { get; set; } = Style.Default;
-    public bool IsDirty { get; set; } = true;
-    public Container? Parent { get; set; }
+    public virtual Style Style { get; set; } = Style.Default;
+    public virtual bool IsDirty { get; set; } = true;
+    public virtual Container? Parent { get; set; }
 
     public virtual void Invalidate()
     {
