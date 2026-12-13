@@ -5,11 +5,11 @@ namespace TUI_Lib.Elements;
 
 public abstract class Container : Element
 {
-    public IReadOnlyList<Element> Elements => ElementManager.GetElements();
+    public virtual IReadOnlyList<Element> Elements => ElementManager.GetElements();
     
     protected readonly ElementManager ElementManager = new();
     
-    public Border? Border { get; set; }
+    public virtual Border? Border { get; set; }
     
     private bool _selected;
 
@@ -71,12 +71,12 @@ public abstract class Container : Element
         return false;
     }
 
-    public void AddElement(Element element)
+    public virtual void AddElement(Element element)
     {
         ElementManager.AddElement(element, this);
     }
 
-    public void RemoveElement(Element element)
+    public virtual void RemoveElement(Element element)
     {
         ElementManager.RemoveElement(element);
     }
