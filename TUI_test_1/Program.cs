@@ -30,7 +30,7 @@ class Program
 
     private static readonly Button _dynamicElementsAddition = new Button()
     {
-        Label = "Добавление элементов в процессе работы"
+        Label = "Добавление и удаление элементов в процессе работы"
     };
 
     private static readonly Button _pingPing = new Button()

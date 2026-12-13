@@ -19,7 +19,9 @@ public class DynamicElementsExample
         {
             if (!string.IsNullOrWhiteSpace(input.Text))
             {
-                listPanel.AddElement(new TextBlock { Text = $"> {input.Text}" });
+                Button button = new Button { Label = $"> {input.Text}" };
+                button.OnClick += () => {listPanel.RemoveElement(button);};
+                listPanel.AddElement(button);
                 input.Text = "";
             }
         };
