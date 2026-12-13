@@ -6,7 +6,7 @@ namespace TUI_Lib.Elements;
 
 public abstract class Element
 {
-    public int Id { get; set; }
+    public int Id { get; init; } = IdGenerator.GetNewId();
     public Vec2I Position { get; set; }
     public virtual Vec2I Size { get; set; }
     public virtual bool Selectable { get; set; } = false;

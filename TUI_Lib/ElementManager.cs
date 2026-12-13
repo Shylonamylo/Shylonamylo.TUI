@@ -18,7 +18,7 @@ public class ElementManager
     private int _maxSelectableId = -1;
     private int _minSelectableId = -1;
 
-    public int SelectedIndex { get; private set; } = 0;
+    public int SelectedIndex { get; private set; } = -1;
     
     public void ProcessRemoveList()
     {
@@ -221,7 +221,6 @@ public class ElementManager
     
     public void AddElement(Element element, Container? parent = null)
     {
-        element.Id = IdGenerator.GetNewId();
         if (parent != null)
         {
             element.Parent = parent;
