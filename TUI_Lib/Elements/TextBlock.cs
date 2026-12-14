@@ -11,14 +11,17 @@ public class TextBlock : TextElement
     {
         get
         {
-            if (Border == null)
-                return new Vec2I(MaxLength, GetLinesCount());
+            Vec2I sizeOffset = new Vec2I(0,0);
             
-            else if (Border.FullSize)
-                return new Vec2I(MaxLength + 2, GetLinesCount()+2);
+            if (Border.FullSize)
+                sizeOffset = new Vec2I(2, 2);
             
             else 
-                return new Vec2I(MaxLength + 2, GetLinesCount());
+                sizeOffset = new Vec2I(2, 0);
+            
+            if(MaxLength==-1) return new Vec2I(Text.Length + sizeOffset.X, GetLinesCount() + sizeOffset.Y);
+            
+            return new Vec2I(MaxLength + sizeOffset.X, GetLinesCount() + sizeOffset.Y);
         }
     }
 }
