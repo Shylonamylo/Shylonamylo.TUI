@@ -19,9 +19,9 @@ public class PerformanceTest
     private TextBlock _currentElementsCount = new();
     private TextBlock _currentFps = new();
     private TextBlock _currentRamUsage = new();
-    private TextBlock _maxElementsCount = new();
+    private TextBlock _maxElementsCount = new(){Text = "0"};
     
-    private TextBox _maxElementsCountInput = new();
+    private TextBox _maxElementsCountInput = new(){Text = "0"};
     
     private Button _startTest = new();
 
