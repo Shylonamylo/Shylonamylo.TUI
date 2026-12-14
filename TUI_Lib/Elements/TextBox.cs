@@ -27,26 +27,28 @@ public class TextBox : TextBlock
     {
         get
         {
-                int cursorHeightOffset = (Selected 
-                                          && MaxLength > 0 
-                                          && _cursorPos > 0 
-                                          && Text.Length % MaxLength == 0 
-                                          && _cursorPos % MaxLength == 0 
-                                          && Text.Length > 0)
-                    ? 1
-                    : 0;
+            int cursorHeightOffset = (Selected 
+                                      && MaxLength > 0 
+                                      && _cursorPos > 0 
+                                      && Text.Length % MaxLength == 0 
+                                      && _cursorPos % MaxLength == 0 
+                                      && Text.Length > 0)
+                ? 1
+                : 0;
 
-                int width = MaxLength;
-                int height = GetLinesCount() + cursorHeightOffset;
+            int width = MaxLength;
+            int height = GetLinesCount() + cursorHeightOffset;
 
-                if (Border != null)
-                {
-                    width += 2;
-                    if (Border.FullSize)
-                        height += 2;
-                }
-
-                return new Vec2I(width, height);
+            if (Border != null)
+            {
+                width += 2;
+                if (Border.FullSize)
+                    height += 2;
+            }
+            
+            if(MaxLength==-1) return new Vec2I(width+1+Text.Length + (Selected?1:0), height);
+            
+            return new Vec2I(width, height);
         }
     }
 
