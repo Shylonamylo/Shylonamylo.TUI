@@ -6,7 +6,6 @@ namespace TUI_Lib.ConsoleGraphics.Rendering;
 
 public class Renderer
 {
-    private readonly OptimizedConsole _optimizedConsole = new();
     private readonly StringBuilder _stringBuilder = new();
     public void Draw(Canvas canvas)
     {
@@ -62,7 +61,7 @@ public class Renderer
                 _stringBuilder.Clear();
             }
         }
-        _optimizedConsole.Flush();
+        OptimizedConsole.Flush();
         canvas.Commit();
         _stringBuilder.Clear();
     }
@@ -73,11 +72,11 @@ public class Renderer
 
         try 
         {
-            _optimizedConsole.ForegroundColor = style.ForegroundColor;
-            _optimizedConsole.BackgroundColor = style.BackgroundColor;
+            OptimizedConsole.ForegroundColor = style.ForegroundColor;
+            OptimizedConsole.BackgroundColor = style.BackgroundColor;
         
-            _optimizedConsole.SetCursorPosition(x, y);
-            _optimizedConsole.Write(stringBuilder);
+            OptimizedConsole.SetCursorPosition(x, y);
+            OptimizedConsole.Write(stringBuilder);
         }
         catch
         {
@@ -85,5 +84,5 @@ public class Renderer
         }
     }
 
-    public void Reset() => _optimizedConsole.Reset();
+    public void Reset() => OptimizedConsole.Reset();
 }

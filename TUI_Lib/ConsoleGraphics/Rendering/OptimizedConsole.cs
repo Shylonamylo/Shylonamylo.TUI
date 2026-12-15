@@ -1,25 +1,26 @@
 ﻿using System;
 using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace TUI_Lib.ConsoleGraphics.Rendering;
 
-public class OptimizedConsole
+public static class OptimizedConsole
 {
-    private readonly StringBuilder _stringBuilder = new();
+    private static readonly StringBuilder _stringBuilder = new();
 
-    private int _nextX = -1;
-    private int _nextY = -1;
+    private static int _nextX = -1;
+    private static int _nextY = -1;
     
-    private int _windowWidth = Console.WindowWidth;
+    private static int _windowWidth = Console.WindowWidth;
 
-    private Color _lastFg = Color.Empty;
-    private Color _lastBg = Color.Empty;
+    private static Color _lastFg = Color.Empty;
+    private static Color _lastBg = Color.Empty;
     
-    public Color ForegroundColor { get; set; } = Color.White;
-    public Color BackgroundColor { get; set; } = Color.Black;
+    public static Color ForegroundColor { get; set; } = Color.White;
+    public static Color BackgroundColor { get; set; } = Color.Black;
     
-    public void SetCursorPosition(int x, int y)
+    public static void SetCursorPosition(int x, int y)
     {
         if (x == _nextX && y == _nextY) return;
         
@@ -28,13 +29,13 @@ public class OptimizedConsole
         (_nextX, _nextY) = (x, y);
     }
 
-    public void SetColor(Color foreground, Color background)
+    public static void SetColor(Color foreground, Color background)
     {
         ForegroundColor = foreground;
         BackgroundColor = background;
     }
     
-    public void WriteLine(string text)
+    public static void WriteLine(string text)
     {
         AppendColor();
         
@@ -45,7 +46,7 @@ public class OptimizedConsole
         _nextY = -1;
     }
 
-    public void Write(string text)
+    public static void Write(string text)
     {
         AppendColor();
         
@@ -55,7 +56,7 @@ public class OptimizedConsole
         if (_nextX >= _windowWidth) { _nextX = -1; _nextY = -1; }
     }
     
-    public void Write(StringBuilder text)
+    public static void Write(StringBuilder text)
     {
         AppendColor();
 
@@ -65,7 +66,7 @@ public class OptimizedConsole
         if (_nextX >= _windowWidth) { _nextX = -1; _nextY = -1; }
     }
 
-    private void AppendColor()
+    private static void AppendColor()
     {
         bool fgChanged = ForegroundColor != _lastFg;
         bool bgChanged = BackgroundColor != _lastBg;
@@ -86,7 +87,7 @@ public class OptimizedConsole
         _stringBuilder.Append('m');
     }
     
-    public void Flush()
+    public static void Flush()
     {
         if (_stringBuilder.Length <= 8) return;
         
@@ -99,7 +100,7 @@ public class OptimizedConsole
         _stringBuilder.Append("\x1b[?2026h");
     }
     
-    public void Reset()
+    public static void Reset()
     {
         _stringBuilder.Clear();
         _lastFg = Color.Empty;
