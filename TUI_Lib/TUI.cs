@@ -25,9 +25,9 @@ public class TUI
 
     public int FPS { get; private set; } = 0;
 
-    private Renderer? _renderer;
+    private Renderer _renderer;
 
-    private Canvas? _canvas;
+    private Canvas _canvas;
 
     private int _requiredFps = 60;
 
@@ -65,7 +65,7 @@ public class TUI
 
                     ElementManager.UpdateElements();
 
-                    ElementManager.RenderElements(_renderer!, _canvas!);
+                    RenderElements();
 
                     var frameTime = stopwatch.Elapsed.TotalSeconds - startTime;
                     var sleepTime = (1.0 / RequiredFPS) - frameTime;
@@ -169,6 +169,16 @@ public class TUI
                     break;
             }
         }
+    }
+    
+    public void RenderElements()
+    {
+        foreach (var element in ElementManager.GetElements())
+        {
+            Painter.Paint(element, _canvas);
+        }
+        
+        _renderer.Draw(_canvas);
     }
 
     private void CheckSizeChanged()

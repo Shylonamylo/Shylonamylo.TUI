@@ -1,6 +1,4 @@
 using System.Collections.Concurrent;
-using TUI_Lib.ConsoleGraphics.Buffering;
-using TUI_Lib.ConsoleGraphics.Rendering;
 using TUI_Lib.Elements;
 
 namespace TUI_Lib;
@@ -247,16 +245,6 @@ public class ElementManager
         }
 
         return false;
-    }
-    
-    public void RenderElements(Renderer renderer, Canvas canvas)
-    {
-        foreach (var element in _elements)
-        {
-            Painter.Paint(element, canvas);
-        }
-        
-        renderer.Draw(canvas);
     }
 
     public void Update()
